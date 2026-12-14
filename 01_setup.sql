@@ -70,7 +70,15 @@ create table payments(
 	payment_value decimal(10,2) null,
 	primary key (order_id, payment_sequential)
 )
-
+create table reviews(
+	review_id varchar(50) not null,
+	order_id varchar(50) not null,
+	review_score int null,
+	review_comment_title varchar(200) null,
+	review_comment_message varchar(max) null,
+	review_creation_date datetime null,
+	review_answer_timestamp datetime null
+)
 bulk insert customers
 from 'C:\Users\asus\Downloads\olist\customers.csv'
 with(format='csv', firstrow=2, fieldterminator=',', rowterminator='0x0a',
